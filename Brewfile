@@ -3,6 +3,7 @@
 hostname = `hostname -s`.strip
 
 tap 'homebrew/services'
+tap 'stablyai/orca'
 
 # Build tools and libs
 brew 'ack'
@@ -52,7 +53,6 @@ brew 'eza'
 brew 'fd'
 brew 'fish'
 brew 'fzf'
-brew 'gemini-cli'
 brew 'gh'
 brew 'git'
 brew 'glances'
@@ -161,6 +161,7 @@ cask 'karabiner-elements'
 cask 'linear'
 cask 'notion'
 cask 'obsidian'
+cask 'orca'
 cask 'plex'
 cask 'raspberry-pi-imager'
 cask 'raycast'
