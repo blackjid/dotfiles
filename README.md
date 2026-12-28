@@ -42,6 +42,9 @@ Fish follows the same split. fish runs every file in `conf.d/` first, then `conf
 
 If an installer adds lines to `config.fish`, move them to the right file above.
 
+`config/mise/config.toml` has the default tools for every Mac. Extra ones for a single Mac go in
+`~/.config/mise/conf.d/local.toml` (not tracked); `mise use -g` would change the shared file.
+
 Shell history sync is off by default and turned on only in `tag-personal/`.
 Put per-machine git settings, such as a work email, in `~/.gitconfig.local`
 (not tracked: this repo is public).
