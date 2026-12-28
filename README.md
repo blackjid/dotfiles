@@ -10,8 +10,8 @@ runtimes are managed with [mise](https://mise.jdx.dev).
 On a fresh machine:
 
 ```sh
-git clone https://github.com/blackjid/dotfiles ~/.dotfiles
-cd ~/.dotfiles
+git clone https://github.com/blackjid/dotfiles ~/src/blackjid/dotfiles   # any folder works
+cd ~/src/blackjid/dotfiles
 ./script/setup personal   # or: work
 ```
 
@@ -23,7 +23,8 @@ cd ~/.dotfiles
    [fisher](https://github.com/jorgebucaran/fisher) and the plugins in `fish_plugins`.
 3. Add fish to `/etc/shells` and set it as the default shell.
 
-It is safe to run again. If a real file is where a link should go, mise stops and names it.
+It is safe to run again; do so if you move the repo. If a real file is where a link
+should go, mise stops and names it.
 
 ## Profiles
 

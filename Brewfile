@@ -134,5 +134,5 @@ profile_file = File.expand_path('~/.config/mise/miserc.local.toml')
 profile = File.exist?(profile_file) ? File.read(profile_file)[/^env = \["(\w+)"\]/, 1] : nil
 raise "Run script/setup work|personal first (#{profile_file})" unless %w[work personal].include?(profile)
 
-profile_brewfile = File.expand_path("~/.dotfiles/Brewfile.#{profile}")
+profile_brewfile = File.join(File.dirname(File.realpath(__FILE__)), "Brewfile.#{profile}")
 instance_eval(File.read(profile_brewfile), profile_brewfile)

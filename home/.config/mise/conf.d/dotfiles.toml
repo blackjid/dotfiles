@@ -1,8 +1,13 @@
 # Links the dotfiles and sets up a Mac. `mise dot apply` only links;
 # `mise bootstrap` also installs the tools, the Brewfile and the fish plugins.
 
+[settings.dotfiles]
+# The repo, wherever it is cloned: follow the link to this file, then go up from
+# home/.config/mise/conf.d
+root = "{{ config_source | canonicalize | dirname | dirname | dirname | dirname | dirname }}"
+
 # home/ mirrors $HOME. Every file git knows about is linked, so a new file needs
-# `git add`, not an entry here. Sources are found through ~/.dotfiles.
+# `git add`, not an entry here.
 [dotfile_groups.home]
 manifest = "git"
 
@@ -10,21 +15,16 @@ manifest = "git"
 # Karabiner rewrites its file, so link the whole folder
 "~/.config/karabiner" = { mode = "symlink" }
 
-[dotfiles]
-# For `brew bundle --global`
-"~/.Brewfile" = "~/.dotfiles/Brewfile"
-
 # Last step of `mise bootstrap`
 [tasks.bootstrap]
 description = "Install the Brewfile and the fish plugins"
 hide = true
-dir = "~/.dotfiles"
 run = '''
 set -eu
 export PATH="/opt/homebrew/bin:$PATH"
 
 # One failed app must not stop the rest
-brew bundle || echo "WARN: some packages failed, see above; re-run: brew bundle" >&2
+brew bundle --global || echo "WARN: some packages failed, see above; re-run: brew bundle --global" >&2
 
 if fish -c 'functions -q fisher'; then
   fish -c 'fisher update'

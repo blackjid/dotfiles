@@ -11,13 +11,6 @@ case "$profile" in
   *) echo "usage: $0 work|personal" >&2; exit 2 ;;
 esac
 
-# Everything expects the repo at ~/.dotfiles
-[ -e "$HOME/.dotfiles" ] || ln -s "$PWD" "$HOME/.dotfiles"
-if [ "$(cd "$HOME/.dotfiles" && pwd -P)" != "$(pwd -P)" ]; then
-  echo "$HOME/.dotfiles is a different copy; run its script/setup instead" >&2
-  exit 1
-fi
-
 mkdir -p "$(dirname "$profile_file")"
 printf 'env = ["%s"]\n' "$profile" > "$profile_file"
 
