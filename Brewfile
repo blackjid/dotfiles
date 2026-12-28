@@ -87,7 +87,7 @@ brew 'telnet'
 brew 'testssl'
 
 # Kubernetes (work clusters and homelab)
-brew 'derailed/k9s/k9s'
+brew 'derailed/k9s/k9s', trusted: true
 brew 'helm'
 brew 'helmfile'
 brew 'krew'
@@ -116,7 +116,7 @@ cask 'karabiner-elements'
 cask 'linear'
 cask 'obsidian'
 cask 'openusage'
-cask 'stablyai/orca/orca'
+cask 'stablyai/orca/orca', trusted: true
 cask 'raycast'
 cask 'spotify'
 cask 'visual-studio-code'

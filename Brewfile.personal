@@ -56,7 +56,7 @@ mas 'Home Assistant', id: 1099568401
 mas 'Kindle', id: 302584613
 
 # 3D printing and CAD
-brew 'dutchman-cad/tap/dutchman'
+brew 'dutchman-cad/tap/dutchman', trusted: true
 cask 'autodesk-fusion'
 cask 'orcaslicer'
 cask 'prusaslicer'
@@ -68,13 +68,13 @@ cask 'ableton-live-suite'
 cask 'arturia-software-center'
 cask 'cardinal'
 cask 'dexed'
-cask 'gbevin/tools/showmidi'
-cask 'hannesbraun/cask-audio/dragonfly-reverb'
-cask 'hannesbraun/cask-audio/helm'
-cask 'hannesbraun/cask-audio/neuralampmodeler'
-cask 'hannesbraun/cask-audio/valhallafreqecho'
-cask 'hannesbraun/cask-audio/valhallaspacemodulator'
-cask 'hannesbraun/cask-audio/valhallasupermassive'
+cask 'gbevin/tools/showmidi', trusted: true
+cask 'hannesbraun/cask-audio/dragonfly-reverb', trusted: true
+cask 'hannesbraun/cask-audio/helm', trusted: true
+cask 'hannesbraun/cask-audio/neuralampmodeler', trusted: true
+cask 'hannesbraun/cask-audio/valhallafreqecho', trusted: true
+cask 'hannesbraun/cask-audio/valhallaspacemodulator', trusted: true
+cask 'hannesbraun/cask-audio/valhallasupermassive', trusted: true
 cask 'ilok-license-manager'
 cask 'midi-monitor'
 cask 'native-access'
