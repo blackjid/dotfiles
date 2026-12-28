@@ -71,11 +71,11 @@ Apply the macOS system defaults (review before running — it changes a lot):
 | Path | Symlinked to | Purpose |
 | --- | --- | --- |
 | `config/fish/` | `~/.config/fish/` | fish shell config, aliases, abbreviations, functions |
-| `config/nvim/` | `~/.config/nvim/` | neovim entrypoint (sources `~/.vimrc`) |
+| `config/nvim/` | `~/.config/nvim/` | neovim: one `init.lua`, plugin versions in `nvim-pack-lock.json` |
 | `config/starship.toml` | `~/.config/starship.toml` | prompt |
 | `config/atuin/` | `~/.config/atuin/` | shell history + secret filtering |
 | `config/karabiner/` | `~/.config/karabiner/` | keyboard remapping |
-| `vimrc`, `vimrc.bundles` | `~/.vimrc`, `~/.vimrc.bundles` | vim/neovim config (vim-plug) |
+| `vimrc`, `vimrc.bundles` | `~/.vimrc`, `~/.vimrc.bundles` | vim config (vim-plug); neovim does not use it |
 | `gitconfig`, `gitignore`, `gitmessage` | `~/.git*` | git config + global ignore + commit template |
 | `ssh/` | `~/.ssh/` | SSH client config + public keys |
 | `Brewfile*` | — | Homebrew packages, casks, and Mac App Store apps |
