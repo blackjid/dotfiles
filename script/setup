@@ -3,9 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# Remember which profile this Mac uses
-profile_file="$HOME/.config/dotfiles/profile"
-profile="${1:-$(cat "$profile_file" 2>/dev/null || true)}"
+# Remember which profile this Mac uses: mise then loads config.<profile>.toml
+profile_file="$HOME/.config/mise/miserc.local.toml"
+profile="${1:-$(sed -n 's/^env = \["\(.*\)"\]$/\1/p' "$profile_file" 2>/dev/null || true)}"
 case "$profile" in
   work|personal) ;;
   *) echo "usage: $0 work|personal" >&2; exit 2 ;;
@@ -19,7 +19,7 @@ if [ "$(cd "$HOME/.dotfiles" && pwd -P)" != "$(pwd -P)" ]; then
 fi
 
 mkdir -p "$(dirname "$profile_file")"
-echo "$profile" > "$profile_file"
+printf 'env = ["%s"]\n' "$profile" > "$profile_file"
 
 # Install Homebrew if not present
 if [ ! -x /opt/homebrew/bin/brew ]; then
@@ -27,12 +27,11 @@ if [ ! -x /opt/homebrew/bin/brew ]; then
 fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
-# Link dotfiles: shared + tag-$profile. Asks before replacing an existing file.
-brew list rcm &>/dev/null || brew install rcm
-RCRC="$PWD/rcrc" rcup
-
-# Shared Brewfile + Brewfile.$profile. One failed app must not stop the rest.
-brew bundle || echo "WARN: some packages failed, see above; re-run: brew bundle" >&2
+# Link dotfiles, install the mise tools, the Brewfile and the fish plugins. The config is
+# read from the repo because ~/.config/mise is not linked yet on the first run. mise stops
+# before replacing an existing file.
+brew list mise &>/dev/null || brew install mise
+MISE_CONFIG_DIR="$PWD/home/.config/mise" mise -E "$profile" bootstrap --yes
 
 # Add fish to allowed shells and set as default
 FISH_PATH="$(brew --prefix)/bin/fish"
@@ -42,6 +41,3 @@ fi
 if [ "$SHELL" != "$FISH_PATH" ]; then
   chsh -s "$FISH_PATH"
 fi
-
-# Install fisher and fish plugins
-fish -c "curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher && fisher update"

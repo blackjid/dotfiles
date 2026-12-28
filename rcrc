@@ -1,5 +1,0 @@
-EXCLUDES="README.md script .gitignore Brewfile.*"
-# "work" or "personal", written by script/setup. Selects tag-work/ or tag-personal/.
-TAGS="$(cat "$HOME/.config/dotfiles/profile" 2>/dev/null)"
-# Karabiner rewrites its file, so link the whole folder
-SYMLINK_DIRS="config/karabiner"

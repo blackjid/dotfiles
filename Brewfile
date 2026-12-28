@@ -40,7 +40,6 @@ brew 'neovim'
 brew 'parallel'
 brew 'procs'
 brew 'pv'
-brew 'rcm'
 brew 'rsync'
 brew 'sevenzip'
 brew 'starship'
@@ -131,8 +130,8 @@ cask 'font-fira-code-nerd-font'
 cask 'font-jetbrains-mono-nerd-font' # used by Ghostty
 
 # Profile: written by script/setup
-profile_file = File.expand_path('~/.config/dotfiles/profile')
-profile = File.exist?(profile_file) ? File.read(profile_file).strip : ''
+profile_file = File.expand_path('~/.config/mise/miserc.local.toml')
+profile = File.exist?(profile_file) ? File.read(profile_file)[/^env = \["(\w+)"\]/, 1] : nil
 raise "Run script/setup work|personal first (#{profile_file})" unless %w[work personal].include?(profile)
 
 profile_brewfile = File.expand_path("~/.dotfiles/Brewfile.#{profile}")

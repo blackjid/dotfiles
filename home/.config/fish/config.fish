@@ -1,5 +1,5 @@
 # Shared by every Mac. Settings for one kind of Mac go in
-# tag-work/config/fish/conf.d/work.fish or tag-personal/config/fish/conf.d/personal.fish.
+# work/.config/fish/conf.d/work.fish or personal/.config/fish/conf.d/personal.fish.
 # Settings for a single Mac, and secrets, go in ~/.config/fish/conf.d/local.fish (not tracked).
 # fish runs conf.d/*.fish before this file.
 

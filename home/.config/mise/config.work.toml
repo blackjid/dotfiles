@@ -1,0 +1,3 @@
+# Loaded only on the work Mac: script/setup saves the profile in miserc.local.toml
+[dotfile_groups.work]
+manifest = "git"

@@ -2,7 +2,7 @@
 
 # Personal Mac only. Loaded by Brewfile.
 
-# Started by fish, not brew services: see tag-personal's personal.fish
+# Started by fish, not brew services: see personal/.config/fish/conf.d/personal.fish
 brew 'atuin'
 
 # Homelab
