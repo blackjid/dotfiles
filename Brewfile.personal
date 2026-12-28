@@ -17,6 +17,9 @@ cask 'winbox'
 mas 'WireGuard', id: 1451685025
 
 # Development
+# Containers run in Colima, without Docker Desktop; the docker command comes from mise
+brew 'docker-buildx'
+brew 'docker-compose'
 brew 'ollama'
 brew 'xcodegen'
 cask 'android-platform-tools'
