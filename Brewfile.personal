@@ -57,7 +57,6 @@ mas 'Kindle', id: 302584613
 
 # 3D printing and CAD
 brew 'dutchman-cad/tap/dutchman', trusted: true
-cask 'autodesk-fusion'
 cask 'orcaslicer'
 cask 'prusaslicer'
 cask 'solidcraft'
