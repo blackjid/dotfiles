@@ -36,7 +36,7 @@ Fish follows the same split. fish runs every file in `conf.d/` first, then `conf
 | File in `~/.config/fish/` | Comes from | For |
 | --- | --- | --- |
 | `config.fish`, `conf.d/abbr.fish`, `conf.d/alias.fish` | `config/fish/` | every Mac |
-| `conf.d/work.fish`, `functions/{gcloud,ks}.fish` | `tag-work/config/fish/` | work Mac |
+| `conf.d/work.fish`, `functions/ks.fish` | `tag-work/config/fish/` | work Mac |
 | `conf.d/personal.fish` | `tag-personal/config/fish/` | personal Mac |
 | `conf.d/local.fish` | not tracked, create it by hand | one Mac only, secrets |
 
