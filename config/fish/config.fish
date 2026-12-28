@@ -1,7 +1,11 @@
+# Shared by every Mac. Settings for one kind of Mac go in
+# tag-work/config/fish/conf.d/work.fish or tag-personal/config/fish/conf.d/personal.fish.
+# Settings for a single Mac, and secrets, go in ~/.config/fish/conf.d/local.fish (not tracked).
+# fish runs conf.d/*.fish before this file.
+
 # Add homebrew to the path
 fish_add_path /opt/homebrew/bin
 fish_add_path $HOME/.local/bin   # uv tools
-fish_add_path -a $HOME/.docker/bin
 
 # Default editor (also used by git, etc.)
 set -gx EDITOR nvim

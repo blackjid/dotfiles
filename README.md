@@ -31,6 +31,17 @@ cd ~/.dotfiles
 | Packages | `Brewfile` | `Brewfile.work` | `Brewfile.personal` |
 | Dotfiles | repo root | `tag-work/` | `tag-personal/` |
 
+Fish follows the same split. fish runs every file in `conf.d/` first, then `config.fish`:
+
+| File in `~/.config/fish/` | Comes from | For |
+| --- | --- | --- |
+| `config.fish`, `conf.d/abbr.fish`, `conf.d/alias.fish` | `config/fish/` | every Mac |
+| `conf.d/work.fish`, `functions/{gcloud,ks}.fish` | `tag-work/config/fish/` | work Mac |
+| `conf.d/personal.fish` | `tag-personal/config/fish/` | personal Mac |
+| `conf.d/local.fish` | not tracked, create it by hand | one Mac only, secrets |
+
+If an installer adds lines to `config.fish`, move them to the right file above.
+
 Shell history sync is off by default and turned on only in `tag-personal/`.
 Put per-machine git settings, such as a work email, in `~/.gitconfig.local`
 (not tracked: this repo is public).
@@ -74,5 +85,6 @@ Apply the macOS system defaults (review before running — it changes a lot):
 
 ## Updating
 
-After editing files, re-link with `rcup` (run from anywhere). Add new Homebrew
+After adding, moving or deleting files, re-link with `rcup` (run from anywhere). It does
+not remove links to files that are gone; delete those by hand. Add new Homebrew
 packages to the `Brewfile` and run `brew bundle`.
