@@ -107,7 +107,6 @@ cask '1password-cli'
 cask 'chatgpt'
 cask 'claude'
 cask 'codex'
-cask 'grok-build-app' # Cursor, renamed
 cask 'docker-desktop'
 cask 'ghostty'
 cask 'google-chrome'
@@ -121,7 +120,6 @@ cask 'stablyai/orca/orca'
 cask 'raycast'
 cask 'spotify'
 cask 'visual-studio-code'
-cask 'whatsapp'
 
 # Quicklook plugins
 cask 'betterzip'

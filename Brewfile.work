@@ -25,6 +25,7 @@ brew 'mysql-client'
 cask 'beekeeper-studio'
 cask 'cloudflare-warp'
 cask 'gcloud-cli'
+cask 'grok-build-app' # Cursor, renamed
 cask 'notion'
 cask 'redis-insight'
 cask 'zoom'

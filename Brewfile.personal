@@ -51,6 +51,7 @@ cask 'discord'
 cask 'gpg-suite'
 cask 'telegram'
 cask 'trezor-suite'
+cask 'whatsapp'
 mas 'Home Assistant', id: 1099568401
 mas 'Kindle', id: 302584613
 
