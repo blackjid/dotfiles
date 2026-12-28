@@ -1,0 +1,33 @@
+# frozen_string_literal: true
+
+# Work Mac only. Loaded by Brewfile.
+
+# The daemon reads the shared config, where sync is off
+brew 'atuin', start_service: true
+
+# Cloud and Kubernetes
+brew 'act'
+brew 'awscli'
+brew 'cmctl'
+brew 'conftest'
+brew 'dyff'
+brew 'glooctl'
+brew 'kube-linter'
+brew 'kubeseal'
+brew 'oras'
+brew 'reviewdog/tap/reviewdog'
+brew 'slsa-verifier'
+brew 'tfsec'
+
+# Databases
+brew 'mysql-client'
+
+cask 'beekeeper-studio'
+cask 'cloudflare-warp'
+cask 'gcloud-cli'
+cask 'notion'
+cask 'redis-insight'
+cask 'zoom'
+
+mas 'InYourFace', id: 1476964367
+mas 'Slack', id: 803453959

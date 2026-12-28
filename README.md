@@ -12,17 +12,28 @@ On a fresh machine:
 ```sh
 git clone https://github.com/blackjid/dotfiles ~/.dotfiles
 cd ~/.dotfiles
-./script/setup
+./script/setup personal   # or: work
 ```
 
 `script/setup` will:
 
-1. Install Homebrew (if missing).
-2. Install `rcm` and symlink every dotfile into `$HOME` (see `rcrc`).
-3. Install everything in the `Brewfile` (`brew bundle`).
+1. Save the profile in `~/.config/dotfiles/profile` and install Homebrew (if missing).
+2. Install `rcm` and symlink the shared dotfiles plus `tag-<profile>/` into `$HOME` (see `rcrc`).
+3. Install `Brewfile` plus `Brewfile.<profile>` (`brew bundle`).
 4. Add fish to `/etc/shells` and set it as the default shell.
 5. Install [fisher](https://github.com/jorgebucaran/fisher) and the fish
    plugins listed in `config/fish/fish_plugins`.
+
+## Profiles
+
+| | Shared | Work | Personal |
+| --- | --- | --- | --- |
+| Packages | `Brewfile` | `Brewfile.work` | `Brewfile.personal` |
+| Dotfiles | repo root | `tag-work/` | `tag-personal/` |
+
+Shell history sync is off by default and turned on only in `tag-personal/`.
+Put per-machine git settings, such as a work email, in `~/.gitconfig.local`
+(not tracked: this repo is public).
 
 ## Post-install
 
@@ -56,7 +67,8 @@ Apply the macOS system defaults (review before running — it changes a lot):
 | `vimrc`, `vimrc.bundles` | `~/.vimrc`, `~/.vimrc.bundles` | vim/neovim config (vim-plug) |
 | `gitconfig`, `gitignore`, `gitmessage` | `~/.git*` | git config + global ignore + commit template |
 | `ssh/` | `~/.ssh/` | SSH client config + public keys |
-| `Brewfile` | — | Homebrew packages, casks, and Mac App Store apps |
+| `Brewfile*` | — | Homebrew packages, casks, and Mac App Store apps |
+| `config/ghostty/` | `~/.config/ghostty/` | terminal |
 | `macos` | `~/.macos` | macOS system defaults script |
 | `script/` | — | bootstrap and helper scripts |
 

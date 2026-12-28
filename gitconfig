@@ -2,6 +2,10 @@
   name = Juan Ignacio Donoso
   email = jidonoso@gmail.com
 
+# Per-machine overrides (e.g. work email). Not tracked: this repo is public.
+[include]
+  path = ~/.gitconfig.local
+
 [credential]
   helper = osxkeychain
 

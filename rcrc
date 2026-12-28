@@ -1,1 +1,3 @@
-EXCLUDES="README.md script .gitignore"
+EXCLUDES="README.md script .gitignore Brewfile.*"
+# "work" or "personal", written by script/setup. Selects tag-work/ or tag-personal/.
+TAGS="$(cat "$HOME/.config/dotfiles/profile" 2>/dev/null)"

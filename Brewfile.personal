@@ -1,0 +1,86 @@
+# frozen_string_literal: true
+
+# Personal Mac only. Loaded by Brewfile.
+
+# Started by fish, not brew services: see tag-personal's personal.fish
+brew 'atuin'
+
+# Homelab
+brew 'cilium-cli'
+brew 'go-task'
+brew 'kind'
+brew 'restic'
+brew 'wakeonlan'
+brew 'wireguard-tools'
+cask 'raspberry-pi-imager'
+cask 'winbox'
+mas 'WireGuard', id: 1451685025
+
+# Development
+brew 'ollama'
+brew 'xcodegen'
+cask 'android-platform-tools'
+cask 'android-studio'
+cask 'grok-build-app'
+cask 'hermes-desktop'
+cask 'mitmproxy'
+cask 'rex-app'
+mas 'TestFlight', id: 899247664
+mas 'Xcode', id: 497799835
+
+# Media and files
+brew 'aria2'
+brew 'cabextract'
+brew 'cdrtools'
+brew 'exiftool'
+brew 'ffmpeg'
+brew 'kepubify'
+brew 'mkvtoolnix'
+brew 'unison'
+brew 'wimlib'
+brew 'yt-dlp'
+cask 'gyroflow'
+cask 'handbrake-app'
+cask 'imaging-edge'
+cask 'plex'
+cask 'soulseek'
+cask 'vlc'
+mas 'DaVinci Resolve', id: 571213070
+
+# Apps
+cask 'discord'
+cask 'gpg-suite'
+cask 'telegram'
+cask 'trezor-suite'
+mas 'Home Assistant', id: 1099568401
+mas 'Kindle', id: 302584613
+
+# 3D printing and CAD
+brew 'dutchman-cad/tap/dutchman'
+cask 'autodesk-fusion'
+cask 'orcaslicer'
+cask 'prusaslicer'
+cask 'solidcraft'
+
+# Audio and music
+brew 'portmidi'
+cask 'ableton-live-suite'
+cask 'arturia-software-center'
+cask 'cardinal'
+cask 'dexed'
+cask 'gbevin/tools/showmidi'
+cask 'hannesbraun/cask-audio/dragonfly-reverb'
+cask 'hannesbraun/cask-audio/helm'
+cask 'hannesbraun/cask-audio/neuralampmodeler'
+cask 'hannesbraun/cask-audio/valhallafreqecho'
+cask 'hannesbraun/cask-audio/valhallaspacemodulator'
+cask 'hannesbraun/cask-audio/valhallasupermassive'
+cask 'ilok-license-manager'
+cask 'midi-monitor'
+cask 'native-access'
+cask 'softube-central'
+cask 'spitfire-audio'
+cask 'surge-xt'
+cask 'sysex-librarian'
+cask 'vcv-rack'
+mas 'Model D', id: 1339418001

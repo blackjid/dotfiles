@@ -1,219 +1,140 @@
 # frozen_string_literal: true
 
-hostname = `hostname -s`.strip
+# Shared by both Macs. Brewfile.work or Brewfile.personal is loaded at the end.
 
-tap 'homebrew/services'
-tap 'stablyai/orca'
-
-# Build tools and libs
-brew 'ack'
+# Needed to compile Ruby and friends (mise)
 brew 'autoconf'
+brew 'gmp'
+brew 'libyaml'
+brew 'openssl@3'
+brew 'readline'
+
+# Build tools
 brew 'automake'
 brew 'cmake'
 brew 'coreutils'
-brew 'cosign'
-brew 'gettext', line: true
-brew 'gmp'
-brew 'icu4c@76'
-brew 'krb5'
-brew 'libheif'
-brew 'libpqxx'
-brew 'librsvg'
-brew 'libssh2'
 brew 'libtool'
-brew 'libyaml'
-brew 'makedepend'
-brew 'mariadb-connector-c'
-brew 'mysql-connector-c++'
 brew 'ninja'
-brew 'nmap'
-brew 'openssl@3'
-brew 'pkg-config'
-brew 'poppler'
-brew 'qt'
-brew 'readline'
-brew 'slsa-verifier'
-brew 'tree'
-brew 'watch'
-brew 'wget'
 
-# General purpose cli tools
-brew 'age'
-brew 'aria2'
-brew 'atuin', start_service: true
-brew 'awscli'
+# Shell and terminal
 brew 'bat'
-brew 'blueutil'
+brew 'btop'
 brew 'curl'
-brew 'git-delta'
 brew 'diffutils'
-brew 'direnv'
 brew 'duf'
+brew 'dust'
 brew 'eza'
 brew 'fd'
 brew 'fish'
 brew 'fzf'
-brew 'gh'
-brew 'git'
-brew 'glances'
 brew 'gnu-tar'
-brew 'gnutls'
-brew 'hey'
+brew 'gum'
 brew 'htop'
-brew 'imagemagick'
-brew 'iperf3'
 brew 'jq'
-brew 'jsonnet'
 brew 'just'
-brew 'mackup'
 brew 'mas'
 brew 'mise'
+brew 'ncdu'
 brew 'neovim'
-brew 'ollama'
 brew 'parallel'
+brew 'procs'
 brew 'pv'
 brew 'rcm'
 brew 'rsync'
-brew 'sleepwatcher', restart_service: true
+brew 'sevenzip'
 brew 'starship'
-brew 'telnet'
-brew 'tldr'
-brew 'wakeonlan'
+brew 'superfile'
+brew 'terminal-notifier'
+brew 'tlrc' # tldr client
+brew 'tree'
+brew 'uv'
+brew 'watch'
+brew 'wget'
 brew 'yq'
 brew 'zoxide'
 
-# Development and debugging tools
+# Connect/disconnect headphones on wake/sleep
+brew 'blueutil'
+brew 'sleepwatcher', restart_service: true
+
+# Git and development
+brew 'ack'
 brew 'ast-grep'
 brew 'cloc'
-brew 'cue'
 brew 'fx'
-brew 'go-task'
-brew 'gobject-introspection'
+brew 'gh'
+brew 'git'
+brew 'git-delta'
+brew 'gitui'
 brew 'graphviz'
+brew 'imagemagick'
 brew 'jj'
-brew 'jwt-cli'
 brew 'lazydocker'
 brew 'lazygit'
+brew 'opencode'
 brew 'pre-commit'
-brew 'rbspy'
-brew 'reviewdog'
-brew 'ttyplot'
+brew 'yamllint'
+brew 'zizmor'
 
-# Kubernetes and Cloud tools
-brew 'cilium-cli'
-brew 'cmctl'
+# Network
+brew 'cloudflared'
+brew 'doggo'
+brew 'hey'
+brew 'iperf3'
+brew 'nmap'
+brew 'socat'
+brew 'telnet'
+brew 'testssl'
+
+# Kubernetes (work clusters and homelab)
 brew 'derailed/k9s/k9s'
-brew 'dyff'
-brew 'faas-cli'
-brew 'glooctl'
 brew 'helm'
 brew 'helmfile'
-brew 'kind'
-brew 'kube-linter'
+brew 'krew'
 brew 'kubeconform'
 brew 'kubectx'
 brew 'kubernetes-cli'
-brew 'kubeseal'
 brew 'kustomize'
-brew 'minikube'
 brew 'stern'
-brew 'tfsec'
 
-# Security and encryption tools
-brew 'conftest'
-brew 'testssl'
-brew 'wireguard-tools'
-brew 'yamllint'
+# Security
+brew 'age'
+brew 'cosign'
 
-# Media and file tools
-brew 'aom'
-brew 'cabextract'
-brew 'cdrtools'
-brew 'exiftool'
-brew 'ffmpeg'
-brew 'jpeg-xl'
-brew 'lame'
-brew 'mkvalidator'
-brew 'mkvtoolnix'
-brew 'psutils'
-brew 'rhash'
-brew 'wimlib'
-brew 'yt-dlp'
-
-cask '1password-cli'
+# Apps
 cask '1password'
-cask 'beekeeper-studio'
+cask '1password-cli'
 cask 'chatgpt'
 cask 'claude'
-cask 'claude-code'
-cask 'cloudflare-warp'
 cask 'codex'
 cask 'cursor'
-cask 'discord'
 cask 'docker-desktop'
-cask 'gcloud-cli'
 cask 'ghostty'
 cask 'google-chrome'
 cask 'google-drive'
-cask 'handbrake-app'
-cask 'iterm2'
+cask 'iina'
 cask 'karabiner-elements'
 cask 'linear'
-cask 'notion'
 cask 'obsidian'
-cask 'orca'
-cask 'plex'
-cask 'raspberry-pi-imager'
+cask 'openusage'
+cask 'stablyai/orca/orca'
 cask 'raycast'
 cask 'spotify'
-cask 'telegram'
-cask 'trezor-suite'
 cask 'visual-studio-code'
 cask 'whatsapp'
-cask 'zoom'
 
 # Quicklook plugins
 cask 'betterzip'
-cask 'qlimagesize'
 
 # Fonts
 cask 'font-fira-code'
 cask 'font-fira-code-nerd-font'
+cask 'font-jetbrains-mono-nerd-font' # used by Ghostty
 
-mas 'Slack', id: 803453959
-# mas 'XCode', id: 497799835
+# Profile: written by script/setup
+profile_file = File.expand_path('~/.config/dotfiles/profile')
+profile = File.exist?(profile_file) ? File.read(profile_file).strip : ''
+raise "Run script/setup work|personal first (#{profile_file})" unless %w[work personal].include?(profile)
 
-##############################
-# Only for personal computer
-if hostname =~ /black-mac-work.*/
-  # 3d Printing
-  cask 'autodesk-fusion'
-  cask 'prusaslicer'
-  cask 'ultimaker-cura'
-
-  # Audio & Music
-  cask 'ableton-live-suite'
-  cask 'arturia-software-center'
-  cask 'cardinal'
-  cask 'ilok-license-manager'
-  cask 'nam'
-  cask 'native-access'
-  cask 'gbevin/tools/showmidi'
-  cask 'softube-central'
-  cask 'spitfire-audio'
-
-  tap 'hannesbraun/homebrew-cask-audio'
-  tap 'gbevin/tools'
-  cask 'dexed'
-  cask 'dragonfly-reverb'
-  cask 'helm'
-  cask 'midi-monitor'
-  cask 'surge-xt'
-  cask 'sysex-librarian'
-  cask 'valhallafreqecho'
-  cask 'valhallaspacemodulator'
-  cask 'valhallasupermassive'
-  cask 'vcv-rack'
-
-  mas 'Model D', id: 1339418001
-end
+profile_brewfile = File.expand_path("~/.dotfiles/Brewfile.#{profile}")
+instance_eval(File.read(profile_brewfile), profile_brewfile)

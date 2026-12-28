@@ -1,22 +1,38 @@
 #!/bin/bash
-set -e
+# Usage: ./script/setup work|personal   (later runs can omit the profile)
+set -euo pipefail
+cd "$(dirname "$0")/.."
 
-# Install Homebrew if not present
-if ! command -v brew &>/dev/null; then
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+# Remember which profile this Mac uses
+profile_file="$HOME/.config/dotfiles/profile"
+profile="${1:-$(cat "$profile_file" 2>/dev/null || true)}"
+case "$profile" in
+  work|personal) ;;
+  *) echo "usage: $0 work|personal" >&2; exit 2 ;;
+esac
+
+# Everything expects the repo at ~/.dotfiles
+[ -e "$HOME/.dotfiles" ] || ln -s "$PWD" "$HOME/.dotfiles"
+if [ "$(cd "$HOME/.dotfiles" && pwd -P)" != "$(pwd -P)" ]; then
+  echo "$HOME/.dotfiles is a different copy; run its script/setup instead" >&2
+  exit 1
 fi
 
-# Install rcm for dotfile management
-brew bundle --file=- <<EOF
-tap 'thoughtbot/formulae'
-brew 'rcm'
-EOF
+mkdir -p "$(dirname "$profile_file")"
+echo "$profile" > "$profile_file"
 
-# Link dotfiles (karabiner config gets a special SYMLINK_DIR treatment)
-SYMLINK_DIR="config/karabiner" SRCRC=$(pwd)/rcrc rcup
+# Install Homebrew if not present
+if [ ! -x /opt/homebrew/bin/brew ]; then
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
-# Install all Brewfile packages
-brew bundle
+# Link dotfiles: shared + tag-$profile. Asks before replacing an existing file.
+brew list rcm &>/dev/null || brew install rcm
+RCRC="$PWD/rcrc" rcup
+
+# Shared Brewfile + Brewfile.$profile. One failed app must not stop the rest.
+brew bundle || echo "WARN: some packages failed, see above; re-run: brew bundle" >&2
 
 # Add fish to allowed shells and set as default
 FISH_PATH="$(brew --prefix)/bin/fish"

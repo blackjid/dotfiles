@@ -1,0 +1,21 @@
+keybind = cmd+backspace=text:\x15
+keybind = alt+backspace=text:\x17
+
+
+# Appearance
+theme = Gruvbox Material
+font-family = "JetBrainsMono Nerd Font Mono"
+
+# Updates
+auto-update = download
+auto-update-channel = tip
+
+# Notifications for long commands
+notify-on-command-finish = unfocused 
+notify-on-command-finish-action = bell,notify
+notify-on-command-finish-after = 10s
+
+window-padding-x = 10
+window-padding-y = 10
+window-padding-balance = true
+

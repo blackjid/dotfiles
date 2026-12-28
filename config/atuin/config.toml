@@ -13,13 +13,14 @@
 dialect = "us"
 
 ## enable or disable automatic sync
-auto_sync = true
+## Off here so work history stays local; tag-personal's personal.fish turns it on
+auto_sync = false
 
 ## enable or disable automatic update checks
 # update_check = true
 
 ## address of the sync server
-sync_address = "https://atuin.blkh.dev"
+# sync_address: set in tag-personal/config/fish/conf.d/personal.fish
 
 ## how often to sync history. note that this is only triggered when a command
 ## is ran, so sync intervals may well be longer
