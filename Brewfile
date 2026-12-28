@@ -107,7 +107,7 @@ cask '1password-cli'
 cask 'chatgpt'
 cask 'claude'
 cask 'codex'
-cask 'cursor'
+cask 'grok-build-app' # Cursor, renamed
 cask 'docker-desktop'
 cask 'ghostty'
 cask 'google-chrome'
