@@ -83,7 +83,7 @@ Apply the macOS system defaults (review before running — it changes a lot):
 | `home/.config/karabiner/` | `~/.config/karabiner/` | keyboard remapping |
 | `home/.vimrc`, `home/.vimrc.bundles` | `~/.vimrc`, `~/.vimrc.bundles` | vim config (vim-plug); neovim does not use it |
 | `home/.gitconfig`, `home/.gitignore`, `home/.gitmessage` | `~/.git*` | git config + global ignore + commit template |
-| `home/.ssh/` | `~/.ssh/` | SSH client config + public keys |
+| `home/.ssh/` | `~/.ssh/` | SSH client config |
 | `Brewfile*` | — | Homebrew packages, casks, and Mac App Store apps |
 | `home/.config/ghostty/` | `~/.config/ghostty/` | terminal |
 | `home/.macos` | `~/.macos` | macOS system defaults script |
