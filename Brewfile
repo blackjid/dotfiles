@@ -111,18 +111,14 @@ cask 'codex'
 cask 'ghostty'
 cask 'google-chrome'
 cask 'google-drive'
-cask 'iina'
 cask 'karabiner-elements'
 cask 'linear'
-cask 'obsidian'
 cask 'openusage'
 cask 'stablyai/orca/orca', trusted: true
 cask 'raycast'
 cask 'spotify'
-cask 'visual-studio-code'
 
 # Quicklook plugins
-cask 'betterzip'
 
 # Fonts
 cask 'font-fira-code'

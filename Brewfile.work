@@ -22,13 +22,11 @@ brew 'tfsec'
 # Databases
 brew 'mysql-client'
 
-cask 'beekeeper-studio'
 cask 'cloudflare-warp'
 cask 'docker-desktop'
 cask 'gcloud-cli'
 cask 'grok-build-app' # Cursor, renamed
 cask 'notion'
-cask 'redis-insight'
 cask 'zoom'
 
 mas 'InYourFace', id: 1476964367

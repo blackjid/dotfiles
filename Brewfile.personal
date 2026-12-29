@@ -86,3 +86,9 @@ cask 'surge-xt'
 cask 'sysex-librarian'
 cask 'vcv-rack'
 mas 'Model D', id: 1339418001
+
+# Desktop apps
+cask 'betterzip'
+cask 'iina'
+cask 'obsidian'
+cask 'visual-studio-code'
